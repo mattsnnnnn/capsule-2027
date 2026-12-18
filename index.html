@@ -192,7 +192,7 @@ const firebaseConfig = {
   appId: "1:928962570896:web:fc4797b70bc14efa790615"
 };
 // 背景圖：填入你自己的圖片網址或同資料夾檔名，例如 "natalya.jpg"（留空則只顯示藍金色夜空）
-const BACKGROUND_IMAGE = "娜塔亞.png";
+const BACKGROUND_IMAGE = "natalya.png";
 // ▲▲▲ 到這裡為止 ▲▲▲
 
 const UNLOCK = Date.parse("2027-01-01T00:00:00+08:00");
@@ -201,7 +201,7 @@ const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const EMOJIS = ["⚔️","🛡️","🏆","👑","🔮","✨","🔥","💎","🐉","🌟","🧙","🎆"];
 const $ = id => document.getElementById(id);
 // 背景圖（選填）：把自己的圖片放在 index.html 同一個資料夾，填入檔名，例如 "bg.jpg"
-const BG_IMAGE = "娜塔亞.png";
+const BG_IMAGE = "natalya.png";
 if (BG_IMAGE) $("bgimg").style.backgroundImage = `url("${BG_IMAGE}")`;
 const locked = () => Date.now() < UNLOCK;
 let F, db, stickers = [], falling = null, opened = false;
