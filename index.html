@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 新年時光膠囊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f6f2ff;--soft:#cfc6f5;--gold:#ffd98a;--pink:#ff9ecb;--night:#0b1030;--serif:"Noto Serif TC",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;color:var(--ink);font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;text-align:center;background:linear-gradient(#0b1030,#27235f 45%,#6d58ad 80%,#b9a3e8) fixed;overflow-x:hidden}
+#stars i{position:fixed;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+main{position:relative;max-width:960px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));display:grid;gap:22px;justify-items:center}
+h1{font:900 clamp(1.8rem,7vw,3rem)/1.3 var(--serif);text-shadow:0 0 24px #b9a3e8}
+#count{display:flex;gap:10px}
+#count div{min-width:68px;padding:8px 4px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff2e}
+#count b{display:block;font:900 1.9rem var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
+.capsule{--w:min(290px,74vw);width:var(--w);height:calc(var(--w)*1.6);position:relative;filter:drop-shadow(0 0 22px #c9b6ffaa)}
+.glass{position:absolute;inset:0;border-radius:999px;overflow:hidden;border:2px solid #ffffff99;background:#ffffff12;box-shadow:inset 0 0 36px #cbb8ff66}
+.glass:after{content:"";position:absolute;left:11%;top:9%;width:7%;height:78%;border-radius:99px;background:linear-gradient(#fff6,#fff0 70%);pointer-events:none}
+#sky{position:absolute;top:0;left:0;width:100%;height:50%;background:#0b103099}
+#pile{position:absolute;left:0;bottom:0;width:100%;height:50%}
+#pile span{position:absolute;font-size:27px;line-height:30px;width:30px;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -4px;rotate:8deg}}
+.ring{position:absolute;top:calc(50% - 26px);left:-10px;right:-10px;height:52px;border-radius:14px;background:linear-gradient(#fff3c4,#d9a94f 35%,#8c6425 60%,#f4d58b);border:1px solid #fff3c4;display:grid;place-items:center;font:900 1.6rem var(--serif);letter-spacing:.35em;text-indent:.35em;color:#3b2706;text-shadow:0 1px 0 #fff7}
+#status{font-weight:700;font-size:1.05rem}
+#notice{color:var(--gold);font-size:.9rem;max-width:36em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+button{font:700 1rem system-ui,sans-serif;padding:13px 26px;border-radius:99px;border:1px solid #ffffff66;background:#ffffff1c;color:var(--ink);cursor:pointer}
+button.main{background:linear-gradient(90deg,var(--gold),var(--pink));color:#2a1640;border:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+dialog{margin:auto;width:min(440px,94vw);max-height:92dvh;padding:22px;border-radius:24px;border:1px solid #ffffff55;background:#1c1a4a;color:var(--ink);text-align:left}
+dialog::backdrop{background:#060818cc}
+form{display:grid;gap:14px}
+input[type=text],textarea{width:100%;padding:11px;border-radius:12px;border:1px solid #ffffff44;background:var(--night);color:var(--ink);font:16px system-ui,sans-serif}
+fieldset{border:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+legend{margin-bottom:6px}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:block;text-align:center;font-size:1.6rem;padding:5px 0;border-radius:12px;border:2px solid transparent;cursor:pointer}
+fieldset input:checked+span{border-color:var(--gold);background:#ffd98a2e}
+fieldset input:focus-visible+span{outline:3px solid #fff}
+#cards{width:100%;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+#cards article{padding:18px;border-radius:18px;background:#fffdf7;color:#2a2150;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+#cards big{font-size:2rem;display:block}
+#cards small{display:block;margin-top:10px;color:#6b5ca5;font-weight:700}
+#party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.fly{position:fixed;z-index:9;font-size:30px;line-height:30px;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));translate:-50%;background:#fff;color:#2a2150;padding:10px 22px;border-radius:99px;font-weight:700;z-index:9;white-space:nowrap}
+@media (min-width:800px){main{grid-template-columns:1fr 1fr;align-items:center;column-gap:40px}.hero{grid-column:1;grid-row:1}.capsule{grid-column:2;grid-row:1}#cards{grid-column:1/-1}}
+.hero{display:grid;gap:20px;justify-items:center}
+@media (prefers-reduced-motion:reduce){#stars i,#pile span{animation:none}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<main>
+  <section class="hero">
+    <h1>2027 新年時光膠囊</h1>
+    <p id="lead">寫下此刻的祝福，跨年零時一起拆封</p>
+    <div id="count" role="timer" aria-label="距離 2027 年的倒數"></div>
+    <p id="status" aria-live="polite">🔒 目前膠囊已封印，已蒐集 0 則祝福</p>
+    <p id="notice"></p>
+    <div class="btns">
+      <button class="main" id="openBtn">投遞祝福</button>
+      <button id="copyBtn">複製分享連結</button>
+    </div>
+  </section>
+  <div class="capsule">
+    <div class="glass"><canvas id="sky"></canvas><div id="pile" aria-label="已投遞的貼紙"></div></div>
+    <div class="ring">2027</div>
+  </div>
+  <section id="cards" hidden></section>
+</main>
+
+<dialog id="dlg">
+  <form id="form">
+    <h2>投遞祝福</h2>
+    <label>暱稱（可留空）<input type="text" id="nick" maxlength="20"></label>
+    <label><input type="checkbox" id="anon"> 匿名投遞</label>
+    <fieldset id="picker"><legend>挑一張代表貼紙</legend></fieldset>
+    <label>祝福文字<textarea id="msg" rows="4" maxlength="200" required placeholder="給 2027 的自己或大家（最多 200 字）"></textarea></label>
+    <p id="err" role="alert"></p>
+    <div class="btns"><button type="button" id="cancel">取消</button><button class="main" id="send">封進膠囊</button></div>
+  </form>
+</dialog>
+<canvas id="party" hidden></canvas>
+<div id="toast" role="status" hidden></div>
+
+<script type="module">
+// ▼▼▼ 請換成你自己的 Firebase 設定 ▼▼▼
+const firebaseConfig = {
+  apiKey: "AIzaSyDZbL_vzVFV6GVJzbq5HrCgOEYDjpIBGuA",
+  authDomain: "project-3155281690896941606.firebaseapp.com",
+  projectId: "project-3155281690896941606",
+  appId: "1:928962570896:web:fc4797b70bc14efa790615"
+};
+// ▲▲▲ 到這裡為止 ▲▲▲
+
+const UNLOCK = Date.parse("2027-01-01T00:00:00+08:00");
+const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
+const EMOJIS = ["🎆","🥂","🌟","🧧","🐑","❤️","🍀","🎉","🌙","🍊","💰","🧸"];
+const $ = id => document.getElementById(id);
+const locked = () => Date.now() < UNLOCK;
+let F, db, stickers = [], falling = null, opened = false;
+
+// 星星
+for (let i = 0; i < 90; i++) {
+  const s = document.createElement("i"), d = Math.random() * 2.5 + 1;
+  s.style.cssText = `width:${d}px;height:${d}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*3}s`;
+  $("stars").append(s);
+}
+
+// 煙火（膠囊內與全螢幕共用）
+function fireworks(cv, gap) {
+  const c = cv.getContext("2d");
+  let parts = [], last = 0, run = true;
+  function frame(t) {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    c.globalCompositeOperation = "destination-out";
+    c.fillStyle = "rgba(0,0,0,.18)";
+    c.fillRect(0, 0, w, h);
+    c.globalCompositeOperation = "lighter";
+    if (run && t - last > gap) {
+      last = t;
+      const x = w * (.2 + Math.random() * .6), y = h * (.2 + Math.random() * .5);
+      const hue = Math.random() * 360, power = Math.min(w, h) / 90;
+      for (let i = 0; i < 50; i++) {
+        const a = i / 50 * Math.PI * 2, v = power * (.35 + Math.random() * .65);
+        parts.push({x, y, vx: Math.cos(a)*v, vy: Math.sin(a)*v, life: 1, hue});
+      }
+    }
+    parts = parts.filter(p => p.life > 0);
+    for (const p of parts) {
+      p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy * .97 + .03; p.life -= .014;
+      c.fillStyle = `hsla(${p.hue},100%,72%,${Math.max(p.life, 0)})`;
+      c.fillRect(p.x, p.y, 2.5, 2.5);
+    }
+    if (run || parts.length) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return () => run = false;
+}
+fireworks($("sky"), 900);
+
+// 貼紙堆疊：依膠囊圓底計算每一層可放幾個
+function slots() {
+  const W = $("pile").clientWidth, H = $("pile").clientHeight, R = W / 2, out = [];
+  for (let y = 8; y < H - 40; y += 23) {
+    const dy = Math.max(R - y - 15, 0), half = Math.sqrt(R*R - dy*dy) - 8;
+    const n = Math.max(1, Math.floor(half * 2 / 30));
+    for (let i = 0; i < n; i++)
+      out.push({x: R - n*15 + i*30 + Math.sin(out.length * 7) * 3, y: y + Math.cos(out.length * 5) * 3});
+  }
+  return out;
+}
+function render() {
+  const pos = slots(), start = Math.max(0, stickers.length - 150);
+  $("pile").replaceChildren(...stickers.slice(start).map((s, i) => {
+    const el = document.createElement("span"), p = pos[i % pos.length];
+    el.textContent = s.emoji;
+    el.style.cssText = `left:${p.x}px;bottom:${p.y}px;animation-delay:${-i*.4}s`;
+    if (s.id === falling) el.style.visibility = "hidden";
+    return el;
+  }));
+  $("status").textContent = locked()
+    ? `🔒 目前膠囊已封印，已蒐集 ${stickers.length} 則祝福`
+    : `🎉 膠囊已解封！共 ${stickers.length} 則祝福`;
+}
+addEventListener("resize", render);
+
+function drop(emoji) {
+  const i = stickers.findIndex(s => s.id === falling);
+  const target = $("pile").children[i - Math.max(0, stickers.length - 150)];
+  if (!target) { falling = null; return render(); }
+  $("pile").scrollIntoView({block: "center"});
+  const to = target.getBoundingClientRect(), el = document.createElement("div");
+  el.className = "fly"; el.textContent = emoji;
+  el.style.left = to.left + "px"; el.style.top = to.top + "px";
+  document.body.append(el);
+  const dx = innerWidth / 2 - to.left, dy = -to.top - 40;
+  el.animate([
+    {transform: `translate(${dx}px,${dy}px) scale(3) rotate(-40deg)`},
+    {transform: "translate(0,0) scale(1) rotate(20deg)", offset: .75},
+    {transform: "translate(0,-22px)", offset: .87},
+    {transform: "translate(0,0)"}
+  ], {duration: 1500, easing: "ease-in"}).onfinish = () => { el.remove(); falling = null; render(); };
+}
+
+// 倒數
+function tick() {
+  let s = Math.max(0, Math.ceil((UNLOCK - Date.now()) / 1000));
+  const v = [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60];
+  $("count").innerHTML = ["天","時","分","秒"].map((u, i) => `<div><b>${String(v[i]).padStart(2,"0")}</b>${u}</div>`).join("");
+  if (!locked() && !opened) unlock();
+}
+
+// 解封：只由系統時間觸發，資料讀取另由 Firestore 規則把關
+function unlock() {
+  opened = true;
+  $("dlg").close();
+  $("openBtn").hidden = true;
+  $("count").hidden = true;
+  $("lead").textContent = "🎊 2027 新年快樂！";
+  render();
+  $("party").hidden = false;
+  const stop = fireworks($("party"), 350);
+  setTimeout(stop, 30000);
+  loadWishes();
+}
+async function loadWishes() {
+  if (!db) return;
+  try {
+    const snap = await F.getDocsFromServer(F.query(F.collection(db, "wishes"), F.orderBy("createdAt")));
+    $("cards").replaceChildren(...snap.docs.map(d => {
+      const w = d.data(), card = document.createElement("article");
+      for (const [tag, text] of [["big", w.emoji], ["p", w.text], ["small", "來自 " + w.name]]) {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        card.append(el);
+      }
+      return card;
+    }));
+    $("cards").hidden = false;
+    $("notice").textContent = snap.empty ? "這個膠囊裡沒有祝福。" : "往下滑，拆開大家的祝福 👇";
+  } catch (e) {
+    console.error(e);
+    $("notice").textContent = "暫時讀不到祝福（伺服器時間可能尚未到，或網路不穩），5 秒後重試…";
+    setTimeout(loadWishes, 5000);
+  }
+}
+
+// 表單
+EMOJIS.forEach((e, i) => $("picker").insertAdjacentHTML("beforeend",
+  `<label><input type="radio" name="emoji" value="${e}" ${i ? "" : "checked"}><span>${e}</span></label>`));
+$("openBtn").onclick = () => { $("err").textContent = ""; $("dlg").showModal(); };
+$("cancel").onclick = () => $("dlg").close();
+$("anon").onchange = e => $("nick").disabled = e.target.checked;
+$("form").onsubmit = async ev => {
+  ev.preventDefault();
+  const text = $("msg").value.trim();
+  const emoji = document.querySelector("[name=emoji]:checked").value;
+  const name = ($("anon").checked ? "" : $("nick").value.trim()) || "匿名";
+  if (!text) return $("err").textContent = "請先寫下祝福文字。";
+  if (!locked()) return $("err").textContent = "膠囊已解封，不能再投遞了。";
+  $("send").disabled = true;
+  $("send").textContent = "投遞中…";
+  try {
+    const ref = F.doc(F.collection(db, "wishes")), batch = F.writeBatch(db);
+    const createdAt = F.serverTimestamp();
+    batch.set(ref, {name, text, emoji, createdAt});              // 解封前不可讀
+    batch.set(F.doc(db, "stickers", ref.id), {emoji, createdAt}); // 公開：貼紙與數量
+    falling = ref.id;
+    await batch.commit();
+    $("form").reset();
+    $("nick").disabled = false;
+    $("dlg").close();
+    render();
+    drop(emoji);
+  } catch (e) {
+    console.error(e);
+    falling = null;
+    $("err").textContent = "投遞失敗，請檢查網路後再試一次。";
+  }
+  $("send").disabled = false;
+  $("send").textContent = "封進膠囊";
+};
+
+// 複製連結
+let timer;
+$("copyBtn").onclick = async () => {
+  let ok = true;
+  try { await navigator.clipboard.writeText(location.href); }
+  catch {
+    const t = document.createElement("textarea");
+    t.value = location.href;
+    document.body.append(t);
+    t.select();
+    ok = document.execCommand("copy");
+    t.remove();
+  }
+  $("toast").textContent = ok ? "已複製" : "複製失敗，請手動複製網址";
+  $("toast").hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(() => $("toast").hidden = true, 2000);
+};
+
+tick();
+setInterval(tick, 250);
+
+// Firebase
+$("openBtn").disabled = true;
+if (firebaseConfig.apiKey.startsWith("請")) {
+  $("notice").textContent = "尚未設定 Firebase，目前無法投遞祝福。";
+} else {
+  try {
+    const [app, fs] = await Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-firestore.js")]);
+    F = fs;
+    db = F.getFirestore(app.initializeApp(firebaseConfig));
+    $("openBtn").disabled = false;
+    F.onSnapshot(F.collection(db, "stickers"), snap => {
+      stickers = snap.docs
+        .map(d => ({id: d.id, ...d.data({serverTimestamps: "estimate"})}))
+        .sort((a, b) => a.createdAt.toMillis() - b.createdAt.toMillis());
+      render();
+    }, e => { console.error(e); $("notice").textContent = "讀取失敗，請確認 Firestore 規則已發布。"; });
+    if (opened) loadWishes();
+  } catch (e) {
+    console.error(e);
+    $("notice").textContent = "無法連線到資料庫，請檢查網路與設定後重新整理。";
+  }
+}
+</script>
+</body>
+</html>
